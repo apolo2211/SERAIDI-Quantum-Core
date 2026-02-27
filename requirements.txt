@@ -1,0 +1,12 @@
+# requirements.txt
+# Encodage: UTF-8
+qiskit==1.0.0
+qiskit-ibm-runtime==0.20.0
+numpy==1.24.0
+scipy==1.11.0
+flask==3.0.0
+flask-cors==5.0.0
+python-dotenv==1.0.0
+twilio==8.10.0  # Pour WhatsApp (optionnel)
+pandas==2.1.0
+requests==2.31.0

@@ -1,0 +1,14 @@
+README.md
+setup.py
+api/__init__.py
+api/rest_api.py
+core/__init__.py
+core/quantum_engine.py
+models/__init__.py
+seraidi_quantum.egg-info/PKG-INFO
+seraidi_quantum.egg-info/SOURCES.txt
+seraidi_quantum.egg-info/dependency_links.txt
+seraidi_quantum.egg-info/requires.txt
+seraidi_quantum.egg-info/top_level.txt
+services/__init__.py
+services/email_service.py

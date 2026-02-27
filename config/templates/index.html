@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SERAIDI Quantum</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f0f0f0; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+        button { background: #4CAF50; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; }
+        pre { background: #eee; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔮 SERAIDI Quantum</h1>
+        <p>Développé par <strong>Apolo</strong> - Ksar El Boukhari</p>
+        <p>📧 apolo2211@gmail.com | 📱 +213 675 13 72 84</p>
+        
+        <h3>Test du moteur quantique :</h3>
+        <input type="number" id="qubits" value="2" min="1" max="5">
+        <button onclick="runQuantum()">Exécuter</button>
+        
+        <h3>Résultat :</h3>
+        <pre id="result">Cliquez sur Exécuter</pre>
+    </div>
+
+    <script>
+        async function runQuantum() {
+            const qubits = document.getElementById('qubits').value;
+            document.getElementById('result').textContent = "Calcul en cours...";
+            
+            try {
+                const response = await fetch('/api/quantum/run', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({qubits: parseInt(qubits)})
+                });
+                const data = await response.json();
+                document.getElementById('result').textContent = 
+                    JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('result').textContent = 
+                    "Erreur: " + error;
+            }
+        }
+    </script>
+</body>
+</html>

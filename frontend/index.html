@@ -1,0 +1,224 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERAIDI - Intelligence Quantique</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00ff87, #60efff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+        
+        .developer-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #00ff87;
+        }
+        
+        .developer-card p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+        
+        .quantum-demo {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #00ff87;
+        }
+        
+        button {
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #00ff87, #60efff);
+            border: none;
+            border-radius: 8px;
+            color: #1a1a2e;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 255, 135, 0.3);
+        }
+        
+        .result-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .result-container h3 {
+            color: #00ff87;
+            margin-bottom: 10px;
+        }
+        
+        pre {
+            color: #60efff;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .contact-info {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: rgba(0, 255, 135, 0.2);
+            border-radius: 20px;
+            color: #00ff87;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔮 SERAIDI</h1>
+        
+        <div class="developer-card">
+            <p>👨‍💻 <strong>Développeur :</strong> Apolo</p>
+            <p>📍 <strong>Localisation :</strong> Ksar El Boukhari, Algérie</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <span class="badge">⚡ Quantum Computing</span>
+                <span class="badge">🤖 Intelligence Artificielle</span>
+                <span class="badge">🔐 Innovation</span>
+            </div>
+        </div>
+
+        <div class="quantum-demo">
+            <h2>Calculateur Quantique</h2>
+            <p>Expérimentez avec la puissance du calcul quantique :</p>
+            
+            <div class="input-group">
+                <input type="number" id="qubits" min="1" max="4" value="2" placeholder="Nombre de qubits (1-4)">
+                <button onclick="runQuantum()">🚀 Exécuter</button>
+            </div>
+
+            <div class="result-container" id="result">
+                <h3>⚡ Résultats :</h3>
+                <pre>Cliquez sur "Exécuter" pour commencer...</pre>
+            </div>
+        </div>
+
+        <div class="contact-info">
+            <p>📧 apolo2211@gmail.com | 📱 +213 675 13 72 84</p>
+            <p style="font-size: 0.8em; margin-top: 10px;">© 2026 SERAIDI - Tous droits réservés</p>
+        </div>
+    </div>
+
+    <script>
+        async function runQuantum() {
+            const qubits = document.getElementById('qubits').value;
+            const resultDiv = document.getElementById('result');
+            
+            resultDiv.innerHTML = '<h3>⚡ Calcul en cours...</h3><pre>Superposition quantique... ⚛️</pre>';
+            
+            try {
+                const response = await fetch(`/quantum?qubits=${qubits}`);
+                const data = await response.json();
+                
+                let html = '<h3>🎯 Résultats :</h3><pre>\n';
+                html += `Nombre de qubits : ${data.qubits}\n`;
+                html += `État quantique simulé :\n\n`;
+                
+                if (data.resultat) {
+                    // Calcule le total des mesures
+                    const total = Object.values(data.resultat).reduce((a, b) => a + b, 0);
+                    
+                    for (const [state, count] of Object.entries(data.resultat)) {
+                        if (count > 0) {
+                            const prob = ((count / total) * 100).toFixed(1);
+                            const barLength = Math.floor(prob / 2);
+                            const bar = '█'.repeat(barLength);
+                            html += `│${state}⟩ : ${bar.padEnd(20)} ${count} (${prob}%)\n`;
+                        }
+                    }
+                    
+                    html += `\n📊 Total de mesures : ${total}`;
+                }
+                
+                html += '\n</pre>';
+                resultDiv.innerHTML = html;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<h3>❌ Erreur :</h3><pre>${error.message}</pre>`;
+            }
+        }
+        
+        // Exécute automatiquement au chargement
+        window.onload = () => {
+            setTimeout(runQuantum, 500);
+        };
+    </script>
+</body>
+</html>
